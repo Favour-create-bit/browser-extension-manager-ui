@@ -1,0 +1,301 @@
+:root {
+    --bg-gradient-start: #0b0e14;
+    --bg-gradient-end: #0f172a;
+
+    --bg-card: #161b26;
+    --border-card: #232b3c;
+    --text-main: #ffffff;
+    --text-sub: #8f9cae;
+    --accent: #e1415a;
+    --theme-icon: url('browser-ui-images/icon-sun.svg');
+}
+
+body.light-mode {
+    --bg-main: #f4f6f9;
+    --bg-card: #ffffff;
+    --border-card: #e2e8f0;
+    --text-main: #0f172a;
+    --text-sub: #64748b;
+    --accent: #d9223e;
+    --theme-icon: url('browser-ui-images/icon-moon.svg');
+}
+
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+
+body {
+    background: linear-gradient(to top, var(--bg-gradient-end), var(--bg-gradient-start));
+    min-height: 100vh;
+    color: var(--text-main);
+    transition: background 0.3s, color 0.3s;
+}
+
+body.light-mode {
+    background: var(--bg-main)
+}
+
+.toggle-icon {
+    background-image: var(--theme-icon);
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+
+    background-image: var(--theme-icon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover .toggle-icon {
+    transform: rotate(15deg);
+}
+
+.extension-container {
+    display: grid;
+    grid-template-areas: 
+        "heading heading"
+        "header header"
+        "extensions extensions";
+        width: 50%;
+        height: 60%;
+        margin-left: 100px;
+        margin-right: 50px;
+        align-items: center;
+}
+
+.heading {
+    grid-area: heading;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    display: grid;
+    grid-template-areas: "logo theme-toggle";
+    grid-template-columns: 1fr auto;
+    border-radius: 8px;
+}
+
+.logo {
+    grid-area: logo;
+    justify-self: start;
+    margin: 10px;
+}
+.theme {
+    grid-area: theme-toggle;
+    justify-self: end;
+    margin-top: 15px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+}
+#theme-toggle {
+    border-radius: 5px;
+    background-color: var(--border-card);
+}
+
+.header {
+    grid-area: header;
+    display: grid;
+    grid-template-areas:
+    "header-text states";
+    grid-template-columns: 1fr autos;
+}
+
+.header-text {
+    grid-area: header-text;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.states {
+    grid-area: states;
+    margin-top: 25px;
+    justify-self: end;
+}
+.state-btn {
+    background-color: var(--border-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-card);
+    border-radius: 5px;
+    padding: 8px 16px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+.state-btn:hover {
+    background-color: var(--accent);
+    color: var(--bg-card);
+}
+.state-btn:active {
+    background-color: var(--accent);
+    color: var(--bg-card);
+}
+
+.extensions-body {
+    grid-area: extensions;
+    display: grid;
+    grid-template-areas: 
+    "extension1 extension2 extension3"
+    "extension4 extension5 extension6"
+    "extension7 extension8 extension9"
+    "extension10 extension11 extension12";
+    gap: 10px;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    
+}
+
+.extension {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 16px;
+    transition: background 0.3s, border 0.3s;
+    width: 20em;
+    height: 12em;
+    
+}
+
+.card-header-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+}
+
+.card-actions {
+    display: grid;
+    grid-template-areas: 
+    "remove1 slider";
+    gap: 200px;
+
+}
+.remove-btn {
+    grid-area: remove1;
+    border-radius: 5px;
+    border: 1px solid var(--text-sub);
+    background-color: var(--border-card);
+    color: var(--text-main);
+    padding: 8px 8px;
+    margin-top: 20px;
+}
+
+.remove-btn:hover {
+    background-color: var(--text-sub);
+}
+
+.toggle-container {
+    grid-area: slider;
+    margin-top: 25px;
+}
+
+.icon-container {
+    margin-right: 12px;
+}
+
+.card-text-group {
+    flex-grow: 1;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.one {
+    grid-area: extension1;
+}
+
+.two {
+    grid-area: extension2;
+}
+
+.three {
+    grid-area: extension3;
+}
+
+.four {
+    grid-area: extension4;
+}
+
+.five {
+    grid-area: extension5;
+}
+
+.six {
+    grid-area: extension6;
+}
+
+.seven {
+    grid-area: extension7;
+}
+
+.eight {
+    grid-area: extension8;
+}
+
+.nine {
+    grid-area: extension9;
+}
+
+.ten {
+    grid-area: extension10;
+}
+
+.eleven {
+    grid-area: extension11;
+}
+
+.twelve {
+    grid-area: extension12;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #2c354a;
+    transition: background-color 0.25s ease;
+    border-radius: 34px;
+}
+
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+}
+
+.switch input:checked + .slider {
+    background-color: var(--accent);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(22px);
+}
+
+.is-hidden {
+    display: none !important;
+}
